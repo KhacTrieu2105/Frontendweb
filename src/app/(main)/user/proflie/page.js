@@ -1,14 +1,11 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { 
   User, Package, Lock, Camera, 
-  ChevronRight, AlertCircle, Loader2, XCircle, CheckCircle,Link 
+  ChevronRight, AlertCircle, Loader2, XCircle, CheckCircle
 } from "lucide-react";
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: "http://localhost/NguyenKhacTrieu_backend/public/api",
-});
+import api from "../../../../../services/httpaxios";
 
 export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState("info");
@@ -30,8 +27,8 @@ export default function ProfilePage() {
 
   const fetchOrders = async () => {
     try {
-      const res = await api.get("/orders"); // Đã sửa theo api.php của bạn
-      setOrders(res.data.orders || res.data.data || []);
+      const res = await api.get("/orders");
+      setOrders(res?.orders || res?.data?.data || res?.data || []);
     } catch (error) {
       console.error("❌ Error fetching orders:", error);
     }
@@ -55,9 +52,9 @@ export default function ProfilePage() {
         headers: { "Content-Type": "multipart/form-data" }
       });
 
-      if (res.data.status) {
+      if (res?.status) {
         // Cập nhật lại LocalStorage và State để UI thay đổi ngay lập tức
-        const updatedUser = res.data.user;
+        const updatedUser = res.user;
         localStorage.setItem("user", JSON.stringify(updatedUser));
         setUser(updatedUser);
         setMessage({ type: "success", text: "Cập nhật thông tin thành công!" });
@@ -86,9 +83,9 @@ export default function ProfilePage() {
     setLoading(true);
     try {
         const res = await api.post("/user/update-profile", formData);
-        if (res.data.status) {
-            localStorage.setItem("user", JSON.stringify(res.data.user));
-            setUser(res.data.user);
+        if (res?.status) {
+            localStorage.setItem("user", JSON.stringify(res.user));
+            setUser(res.user);
             setMessage({ type: "success", text: "Đã cập nhật ảnh đại diện!" });
         }
     } catch (err) {
@@ -131,9 +128,9 @@ export default function ProfilePage() {
         new_password_confirmation: data.confirm_password
       });
 
-      console.log("📨 Password change response:", res.data);
+      console.log("📨 Password change response:", res);
 
-      if (res.data.status) {
+      if (res?.status) {
         setMessage({ type: "success", text: "Đổi mật khẩu thành công!" });
         // Reset form
         e.target.reset();
@@ -158,7 +155,7 @@ export default function ProfilePage() {
 
     try {
       const res = await api.put(`/orders/${orderId}/cancel`);
-      if (res.data.status) {
+      if (res?.status) {
         setMessage({ type: "success", text: "Đã hủy đơn hàng thành công!" });
         // Refresh orders
         fetchOrders();

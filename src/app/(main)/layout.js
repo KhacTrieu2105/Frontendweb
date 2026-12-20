@@ -191,8 +191,8 @@ export default function RootLayout({ children }) {
                               <p className="text-[10px] text-gray-400 uppercase font-bold tracking-widest">Tài khoản</p>
                               <p className="text-sm font-bold text-rose-600 truncate">{user.username}</p>
                             </div>
-                            <Link href="user/proflie" className="block px-4 py-2 text-sm hover:bg-gray-50 transition" onClick={() => setUserMenuOpen(false)}>Trang cá nhân</Link>
-                            <Link href="user/orders" className="block px-4 py-2 text-sm hover:bg-gray-50 transition" onClick={() => setUserMenuOpen(false)}>Đơn hàng của tôi</Link>
+                            <Link href="/user/proflie" className="block px-4 py-2 text-sm hover:bg-gray-50 transition" onClick={() => setUserMenuOpen(false)}>Trang cá nhân</Link>
+                            <Link href="/user/orders" className="block px-4 py-2 text-sm hover:bg-gray-50 transition" onClick={() => setUserMenuOpen(false)}>Đơn hàng của tôi</Link>
                             <div className="border-t border-gray-50 my-1"></div>
                             <button 
                               onClick={handleLogout}

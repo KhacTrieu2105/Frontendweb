@@ -126,7 +126,7 @@ export default function NewsDetailPage({ params }) {
         {post.image && (
           <div className="mb-12">
             <img
-              src={`http://localhost/NguyenKhacTrieu_backend/public/storage/${post.image}`}
+              src={post.image_url || (post.image.startsWith("http") || post.image.startsWith("/") ? post.image : `/image/${post.image}`)}
               alt={post.title}
               className="w-full rounded-2xl shadow-lg"
               onError={(e) => {
@@ -188,7 +188,7 @@ export default function NewsDetailPage({ params }) {
                   <div className="aspect-[16/10] overflow-hidden bg-gray-100">
                     {related.image ? (
                       <img
-                        src={`http://localhost/NguyenKhacTrieu_backend/public/storage/${related.image}`}
+                        src={related.image_url || (related.image.startsWith("http") || related.image.startsWith("/") ? related.image : `/image/${related.image}`)}
                         alt={related.title}
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         onError={(e) => {

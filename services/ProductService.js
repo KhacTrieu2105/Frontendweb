@@ -27,12 +27,12 @@ const ProductService = {
 
   update(id, formData) {
     // Phải là .post để Laravel nhận diện được file trong FormData
-    return axios.post(`products/${id}`, formData, {
-        headers: {
-            'Content-Type': 'multipart/form-data'
-        }
-    }).then(res => res.data);
-},
+    return httpAxios.post(`/products/${id}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+  },
 
 
   // Xóa sản phẩm

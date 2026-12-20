@@ -109,7 +109,7 @@ export default function NewsListPage() {
                     <div className="aspect-[4/3] overflow-hidden bg-gray-100">
                       {post.image ? (
                         <img
-                          src={`http://localhost/NguyenKhacTrieu_backend/public/storage/${post.image}`}
+                          src={post.image_url || (post.image.startsWith("http") || post.image.startsWith("/") ? post.image : `/image/${post.image}`)}
                           alt={post.title}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                           onError={(e) => {

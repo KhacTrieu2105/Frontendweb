@@ -1,30 +1,13 @@
-import axios from "axios";
-
-const api = axios.create({
-  // Sử dụng biến môi trường từ Vercel, nếu không có thì dùng thẳng link Render làm dự phòng
-  baseURL: process.env.NEXT_PUBLIC_API_URL 
-    ? `${process.env.NEXT_PUBLIC_API_URL}/api` 
-    : "https://backendweb-1-i696.onrender.com/api",
-  headers: {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-  },
-});
-// Gắn token vào header cho mọi request
-api.interceptors.request.use(config => {
-  if (typeof window !== "undefined") {
-    const token = localStorage.getItem("token");
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-  }
-  return config;
-});
+import api from "./httpaxios";
 
 const AuthService = {
   async login(data) {
-    const response = await api.post("/login", data);
-    return response.data;
+    // httpaxios interceptor already returns response.data
+    return await api.post("/login", data);
+  },
+
+  async register(data) {
+    return await api.post("/register", data);
   },
 
   getCurrentUser() {
@@ -43,7 +26,6 @@ const AuthService = {
     if (typeof window !== "undefined") {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-      // Phát sự kiện để đồng bộ giao diện toàn trang
       window.dispatchEvent(new Event("storage"));
       window.location.href = "/auth/login";
     }

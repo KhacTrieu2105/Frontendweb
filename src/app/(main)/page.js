@@ -139,7 +139,13 @@ export default function HomePage() {
     // Safety check: Không render nếu hết hàng
     if ((realProduct.qty ?? 0) <= 0) return null;
 
-    const thumbnailUrl = realProduct.thumbnail_url || (realProduct.thumbnail ? `/storage/${realProduct.thumbnail}` : "/placeholder.jpg");
+    const thumbnailUrl =
+      realProduct.thumbnail_url ||
+      (realProduct.thumbnail
+        ? realProduct.thumbnail.startsWith("http") || realProduct.thumbnail.startsWith("/")
+          ? realProduct.thumbnail
+          : `/image/${realProduct.thumbnail}`
+        : "/image/banner.jpg");
     const originalPrice = product.original_price ?? realProduct.price_buy ?? realProduct.price;
     const salePrice = product.sale_price ?? realProduct.price_buy ?? realProduct.price;
     const discountPercent = product.discount_percent ?? 0;
@@ -152,7 +158,7 @@ export default function HomePage() {
               src={thumbnailUrl}
               alt={realProduct.name}
               className="w-full h-full object-cover group-hover:scale-110 transition duration-700"
-              onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }}
+              onError={(e) => { e.currentTarget.src = "/image/banner.jpg"; }}
             />
 
             {discountPercent > 0 && (
@@ -291,7 +297,7 @@ export default function HomePage() {
               {categories.map(cat => (
                 <Link key={cat.id} href={`/category/${cat.slug}`} className="group text-center">
                   <div className="aspect-square rounded-full overflow-hidden mb-4 border-4 border-white shadow-lg group-hover:border-rose-200 transition">
-                    <img src={cat.image ? `/image/${cat.image}` : "/placeholder.jpg"} alt={cat.name} className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+                    <img src={cat.image ? (cat.image.startsWith("http") || cat.image.startsWith("/") ? cat.image : `/image/${cat.image}`) : "/image/banner.jpg"} alt={cat.name} className="w-full h-full object-cover group-hover:scale-110 transition duration-500" onError={(e) => { e.currentTarget.src = "/image/banner.jpg"; }} />
                   </div>
                   <h3 className="font-bold text-sm uppercase group-hover:text-rose-600 transition">{cat.name}</h3>
                 </Link>
@@ -405,11 +411,18 @@ export default function HomePage() {
                     <div className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all overflow-hidden">
                       <div className="aspect-[4/3] overflow-hidden">
                         <img
-                          src={post.image ? `http://localhost/NguyenKhacTrieu_backend/public/storage/${post.image}` : "https://via.placeholder.com/400x300?text=No+Image"}
+                          src={
+                            post.image_url ||
+                            (post.image
+                              ? post.image.startsWith("http") || post.image.startsWith("/")
+                                ? post.image
+                                : `/image/${post.image}`
+                              : "/image/banner.jpg")
+                          }
                           alt={post.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                           onError={(e) => {
-                            e.target.src = "https://via.placeholder.com/400x300?text=No+Image";
+                            e.currentTarget.src = "/image/banner.jpg";
                           }}
                         />
                       </div>

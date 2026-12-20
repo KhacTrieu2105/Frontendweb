@@ -95,7 +95,7 @@ export default function ProductDetailPage() {
           return;
         }
         setProduct(productData);
-        setMainImage(productData.thumbnail_url || "/placeholder.jpg");
+        setMainImage(productData.thumbnail_url || "/image/banner.jpg");
 
         // Fetch related products from same category
         if (productData.category_id) {

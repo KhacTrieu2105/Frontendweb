@@ -6,11 +6,7 @@ import {
   ArrowLeft, Package, Truck, MapPin, Phone, CreditCard,
   AlertCircle, Loader2, ShoppingBag, Clock
 } from "lucide-react";
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: "http://localhost/NguyenKhacTrieu_backend/public/api",
-});
+import api from "../../../../../../services/httpaxios";
 
 export default function OrderDetailPage() {
   const params = useParams();
@@ -43,9 +39,8 @@ export default function OrderDetailPage() {
     try {
       setLoading(true);
       const res = await api.get(`/orders/${orderId}`);
-      if (res.data.status) {
-        // Laravel trả về dữ liệu trong object 'data'
-        setOrder(res.data.data);
+      if (res?.status) {
+        setOrder(res.data);
       } else {
         setError("Không thể tải chi tiết đơn hàng");
       }

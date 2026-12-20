@@ -19,14 +19,14 @@ const PostService = {
     return httpAxios.post("/posts", data);
   },
 
- update: (id, formData) => {
+  update: (id, formData) => {
     // Lưu ý: Dùng .post thay vì .put khi gửi kèm file trong Laravel
-    return httpAxios.post(`/post/${id}`, formData, {
-        headers: {
-            "Content-Type": "multipart/form-data",
-        }
-    }).then(res => res.data);
-},
+    return httpAxios.post(`/posts/${id}`, formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+  },
 
   delete: (id) => {
     return httpAxios.delete(`/post/${id}`);

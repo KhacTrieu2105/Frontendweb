@@ -7,17 +7,7 @@ import {
   ArrowLeft, CreditCard, Wallet, Truck, CheckCircle2,
   ShoppingBag, Loader2, Landmark
 } from "lucide-react";
-import axios from "axios";
-
-const api = axios.create({
-  baseURL: "http://localhost/NguyenKhacTrieu_backend/public/api",
-});
-
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
-  if (token) config.headers.Authorization = `Bearer ${token}`;
-  return config;
-});
+import api from "../../../../services/httpaxios";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -75,11 +65,11 @@ const handleSubmit = async (e) => {
   try {
     const res = await api.post("/orders", orderData);
 
-    if (res.data.status) {
+    if (res?.status) {
       // TRƯỜNG HỢP 1: THANH TOÁN VNPAY
-      if (paymentMethod === "vnpay" && res.data.redirect_to_vnpay) {
+      if (paymentMethod === "vnpay" && res.redirect_to_vnpay) {
         // Chuyển hướng trình duyệt đến cổng thanh toán VNPAY
-        window.location.href = res.data.vnpay_url;
+        window.location.href = res.vnpay_url;
         return;
       }
 

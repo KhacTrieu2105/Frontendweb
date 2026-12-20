@@ -1,16 +1,23 @@
-// services/api.js
+// services/httpaxios.js
 import axios from "axios";
+import { demoAdapter } from "./demoAdapter";
+
+const IS_DEMO_MODE =
+  process.env.NEXT_PUBLIC_DEMO_MODE === "true" ||
+  (process.env.NEXT_PUBLIC_DEMO_MODE !== "false" && !process.env.NEXT_PUBLIC_API_URL);
 
 const api = axios.create({
-  // Sử dụng biến môi trường từ Vercel, nếu không có thì dùng thẳng link Render làm dự phòng
-  baseURL: process.env.NEXT_PUBLIC_API_URL 
-    ? `${process.env.NEXT_PUBLIC_API_URL}/api` 
+  // Sử dụng biến môi trường từ Vercel, hoặc chạy chế độ Demo khi NEXT_PUBLIC_DEMO_MODE=true
+  baseURL: process.env.NEXT_PUBLIC_API_URL
+    ? `${process.env.NEXT_PUBLIC_API_URL}/api`
     : "https://backendweb-1-i696.onrender.com/api",
   headers: {
     "Content-Type": "application/json",
-    "Accept": "application/json",
+    Accept: "application/json",
   },
+  ...(IS_DEMO_MODE ? { adapter: demoAdapter } : {}),
 });
+
 // Tự động gắn Bearer Token nếu có (chỉ chạy ở client-side)
 api.interceptors.request.use(
   (config) => {

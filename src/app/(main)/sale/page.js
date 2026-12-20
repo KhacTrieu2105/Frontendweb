@@ -147,7 +147,7 @@ function ProductCard({ promotion }) {
       <div className="relative overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-2xl transition duration-500">
         <div className="aspect-square relative">
           <img 
-            src={promotion.image || "/placeholder.jpg"} 
+            src={promotion.image || "/image/banner.jpg"} 
             alt={promotion.product_name} 
             className="w-full h-full object-cover group-hover:scale-110 transition duration-700" 
           />

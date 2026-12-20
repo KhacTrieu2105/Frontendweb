@@ -179,11 +179,11 @@ export default function CategoryPage({ params }) {
                 >
                   <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-4">
                     <img
-                      src={product.thumbnail_url || `http://localhost/NguyenKhacTrieu_backend/public/storage/${product.thumbnail}`}
+                      src={product.thumbnail_url || (product.thumbnail ? (product.thumbnail.startsWith("http") || product.thumbnail.startsWith("/") ? product.thumbnail : `/image/${product.thumbnail}`) : "/image/banner.jpg")}
                       alt={product.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       onError={(e) => {
-                        e.target.src = "/placeholder.jpg";
+                        e.currentTarget.src = "/image/banner.jpg";
                       }}
                     />
                   </div>
