@@ -24,7 +24,9 @@ export default function CategoryListPage() {
           // Transform categories to include fallback images
           const categoriesWithImages = response.data.map(cat => ({
             ...cat,
-            image: cat.image || getCategoryFallbackImage(cat.id)
+            image: cat.image
+              ? (cat.image.startsWith("http") || cat.image.startsWith("/") ? cat.image : `/image/${cat.image}`)
+              : getCategoryFallbackImage(cat.id)
           }));
           setCategories(categoriesWithImages);
         } else {

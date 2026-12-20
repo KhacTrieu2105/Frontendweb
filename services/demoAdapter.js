@@ -523,7 +523,10 @@ export const demoAdapter = async (config) => {
     const paged = list.slice(start, start + limit);
     return ok(config, {
       status: true,
-      data: { data: paged, current_page: page, total: list.length, last_page: Math.max(1, Math.ceil(list.length / limit)) },
+      data: paged,
+      current_page: page,
+      total: list.length,
+      last_page: Math.max(1, Math.ceil(list.length / limit)),
     });
   }
   if (url === "/products" && method === "post") {
@@ -568,7 +571,7 @@ export const demoAdapter = async (config) => {
 
   // --- PROMOTIONS ---
   if (url.toLowerCase() === "/promotion" && method === "get") {
-    return ok(config, { status: true, data: { data: state.promotions, total: state.promotions.length } });
+    return ok(config, { status: true, data: state.promotions, total: state.promotions.length });
   }
   if (url.toLowerCase() === "/promotion" && method === "post") {
     const item = { id: Date.now(), status: 1, ...body };
@@ -586,7 +589,7 @@ export const demoAdapter = async (config) => {
 
   // --- CATEGORIES ---
   if (url === "/category" && method === "get") {
-    return ok(config, { status: true, data: { data: state.categories, total: state.categories.length } });
+    return ok(config, { status: true, data: state.categories, total: state.categories.length });
   }
   if (url === "/category" && method === "post") {
     const item = { id: Date.now(), status: 1, image: "tui-xach-nu-b012a.jpg", ...body };
@@ -613,7 +616,7 @@ export const demoAdapter = async (config) => {
 
   // --- POSTS ---
   if ((url === "/posts" || url === "/post") && method === "get") {
-    return ok(config, { status: true, data: { data: state.posts, total: state.posts.length } });
+    return ok(config, { status: true, data: state.posts, total: state.posts.length });
   }
   if ((url === "/posts" || url === "/post") && method === "post") {
     const item = { id: Date.now(), created_at: nowIso(), image: "/image/banner.jpg", image_url: "/image/banner.jpg", status: 1, ...body };
@@ -640,7 +643,7 @@ export const demoAdapter = async (config) => {
 
   // --- ORDERS ---
   if ((url === "/orders" || url === "/admin/orders") && method === "get") {
-    return ok(config, { status: true, data: { data: state.orders, total: state.orders.length } });
+    return ok(config, { status: true, data: state.orders, total: state.orders.length });
   }
   if (url === "/orders" && method === "post") {
     const order = {
@@ -667,7 +670,7 @@ export const demoAdapter = async (config) => {
 
   // --- USERS ---
   if (url === "/users" && method === "get") {
-    return ok(config, { status: true, data: { data: state.users, total: state.users.length } });
+    return ok(config, { status: true, data: state.users, total: state.users.length });
   }
   if (url === "/user/profile" || url === "/profile" || url === "/user/update-profile") {
     const saved = typeof window !== "undefined" ? JSON.parse(localStorage.getItem("user") || "null") : null;
@@ -683,8 +686,8 @@ export const demoAdapter = async (config) => {
   }
 
   // --- BANNERS / TOPICS / CONTACTS / GENERIC ---
-  if (url === "/banners" || url === "/banner") return ok(config, { status: true, data: { data: state.banners } });
-  if (url === "/topics" || url === "/topic") return ok(config, { status: true, data: { data: state.topics } });
+  if (url === "/banners" || url === "/banner") return ok(config, { status: true, data: state.banners });
+  if (url === "/topics" || url === "/topic") return ok(config, { status: true, data: state.topics });
   if (url === "/contacts" || url === "/contact") {
     if (method === "post") {
       const item = { id: Date.now(), status: 1, created_at: nowIso(), ...body };
@@ -692,8 +695,8 @@ export const demoAdapter = async (config) => {
       saveState(state);
       return ok(config, { status: true, message: "Đã gửi liên hệ demo!", data: item });
     }
-    return ok(config, { status: true, data: { data: state.contacts } });
+    return ok(config, { status: true, data: state.contacts });
   }
 
-  return ok(config, { status: true, data: { data: [] }, message: `Demo mock for ${method.toUpperCase()} ${url}` });
+  return ok(config, { status: true, data: [], message: `Demo mock for ${method.toUpperCase()} ${url}` });
 };
