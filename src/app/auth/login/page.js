@@ -88,7 +88,7 @@ export default function LoginPage() {
           </div>
 
           <div className="relative z-10 border-t border-white/10 pt-8">
-             <p className="text-white/50 text-xs font-bold uppercase tracking-[0.2em]">© 2024 Premium System</p>
+             <p className="text-white/50 text-xs font-bold uppercase tracking-[0.2em]">© 2026 BAGSTORE LUXURY</p>
           </div>
         </div>
 
@@ -162,6 +162,66 @@ export default function LoginPage() {
               >
                 {loading ? <Loader2 className="animate-spin" size={20} /> : <>Xác nhận đăng nhập <ArrowRight size={18} /></>}
               </button>
+
+              {/* Quick Demo Login for Recruiters */}
+              <div className="p-4 rounded-2xl bg-[#1E1E2D] text-white border border-rose-500/30 space-y-3">
+                <div>
+                  <p className="text-[11px] font-black uppercase tracking-wider text-rose-400">✨ Trải nghiệm nhanh (Demo CV)</p>
+                  <p className="text-xs text-gray-300 mt-0.5">Đăng nhập 1 chạm để xem trang Admin hoặc mua hàng.</p>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    disabled={loading}
+                    onClick={async () => {
+                      setLoading(true);
+                      setError('');
+                      try {
+                        const res = await AuthService.login({ identifier: 'admin@bagstore.vn', password: 'demo' });
+                        if (res?.status) {
+                          localStorage.setItem('token', res.token);
+                          localStorage.setItem('user', JSON.stringify(res.user));
+                          setSuccess(true);
+                          window.dispatchEvent(new Event("storage"));
+                          setTimeout(() => router.push('/admin'), 500);
+                        }
+                      } catch {
+                        setError('Không thể đăng nhập demo Admin.');
+                      } finally {
+                        setLoading(false);
+                      }
+                    }}
+                    className="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition"
+                  >
+                    Admin Demo
+                  </button>
+                  <button
+                    type="button"
+                    disabled={loading}
+                    onClick={async () => {
+                      setLoading(true);
+                      setError('');
+                      try {
+                        const res = await AuthService.login({ identifier: 'demo@bagstore.vn', password: 'demo' });
+                        if (res?.status) {
+                          localStorage.setItem('token', res.token);
+                          localStorage.setItem('user', JSON.stringify(res.user));
+                          setSuccess(true);
+                          window.dispatchEvent(new Event("storage"));
+                          setTimeout(() => router.push('/'), 500);
+                        }
+                      } catch {
+                        setError('Không thể đăng nhập demo Khách.');
+                      } finally {
+                        setLoading(false);
+                      }
+                    }}
+                    className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/20 transition"
+                  >
+                    Khách Demo
+                  </button>
+                </div>
+              </div>
 
               {/* REGISTER LINK SECTION */}
               <div className="pt-6 border-t border-gray-100 mt-6">

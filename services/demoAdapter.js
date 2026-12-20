@@ -451,7 +451,7 @@ export const demoAdapter = async (config) => {
 
   // --- AUTH ---
   if (url === "/login" && method === "post") {
-    const identifier = (body.email || body.username || "demo@bagstore.vn").trim().toLowerCase();
+    const identifier = (body.identifier || body.email || body.username || "demo@bagstore.vn").trim().toLowerCase();
     let user = state.users.find(
       (u) => u.email.toLowerCase() === identifier || u.username.toLowerCase() === identifier
     );

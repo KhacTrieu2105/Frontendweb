@@ -196,11 +196,16 @@ export default function HomePage() {
           <img src="https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=1600" className="w-full h-full object-cover" alt="Luxury collection" />
           <div className="absolute inset-0 bg-black/40 flex items-center">
             <div className="max-w-7xl mx-auto px-6 text-white">
-              <p className="text-rose-400 font-semibold text-lg mb-4 uppercase tracking-widest">Bộ sưu tập 2025</p>
+              <p className="text-rose-400 font-semibold text-lg mb-4 uppercase tracking-widest">Bộ sưu tập 2026</p>
               <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">Gift Yourself<br />First.</h1>
-              <Link href="/product" className="inline-flex items-center gap-3 bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 px-10 rounded-full transition shadow-xl">
-                Mua ngay <ChevronRight size={20} />
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link href="/product" className="inline-flex items-center gap-3 bg-rose-600 hover:bg-rose-700 text-white font-bold py-4 px-10 rounded-full transition shadow-xl">
+                  Mua ngay <ChevronRight size={20} />
+                </Link>
+                <Link href="/auth/login" className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/40 hover:bg-white/25 text-white font-semibold py-4 px-8 rounded-full transition">
+                  Thử Demo Admin →
+                </Link>
+              </div>
             </div>
           </div>
         </section>
